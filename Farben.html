@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Farbwechselnde Grafik</title>
+  <style>
+    body {
+      font-family: system-ui, sans-serif;
+      display: grid;
+      place-items: center;
+      min-height: 100vh;
+      background: #f5f5f5;
+    }
+    .card {
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+      text-align: center;
+    }
+    .circle {
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      background: hsl(200 80% 50%);
+      margin: 16px auto 24px;
+      transition: background 300ms ease;
+    }
+    .controls {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+    }
+    button {
+      padding: 8px 14px;
+      border: none;
+      border-radius: 8px;
+      background: #333;
+      color: white;
+      cursor: pointer;
+    }
+    button.secondary { background: #666; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Farbwechselnde Grafik</h1>
+    <div id="circle" class="circle" aria-label="Farbiger Kreis"></div>
+    <div class="controls">
+      <button id="toggle">Pause</button>
+      <button id="random" class="secondary">Zufallsfarbe</button>
+    </div>
+  </div>
+
+  <script>
+    const circle = document.getElementById('circle');
+    const toggleBtn = document.getElementById('toggle');
+    const randomBtn = document.getElementById('random');
+
+    let hue = 0;
+    let running = true;
+    let timer = null;
+
+    function setColor(h) {
+      circle.style.background = `hsl(${h} 80% 50%)`;
+    }
+
+    function step() {
+      hue = (hue + 2) % 360;
+      setColor(hue);
+    }
+
+    function start() {
+      if (timer) return;
+      timer = setInterval(step, 100);
+      toggleBtn.textContent = 'Pause';
+      running = true;
+    }
+
+    function stop() {
+      clearInterval(timer);
+      timer = null;
+      toggleBtn.textContent = 'Start';
+      running = false;
+    }
+
+    // Buttons
+    toggleBtn.addEventListener('click', () => (running ? stop() : start()));
+    randomBtn.addEventListener('click', () => {
+      hue = Math.floor(Math.random() * 360);
+      setColor(hue);
+    });
+
+    // Auto-Start
+    start();
+  </script>
+</body>
+</html>
